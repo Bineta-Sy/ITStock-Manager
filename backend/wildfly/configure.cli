@@ -1,0 +1,6 @@
+embed-server --server-config=standalone.xml --std-out=echo
+batch
+/subsystem=datasources/jdbc-driver=postgresql:add(driver-name=postgresql,driver-module-name=org.postgresql,driver-class-name=org.postgresql.Driver,driver-xa-datasource-class-name=org.postgresql.xa.PGXADataSource)
+/subsystem=datasources/data-source=ITStockDS:add(jndi-name="java:jboss/datasources/ITStockDS",driver-name=postgresql,connection-url="${env.DB_URL}",user-name="${env.POSTGRES_USER}",password="${env.POSTGRES_PASSWORD}",enabled=true,jta=true,min-pool-size=0,max-pool-size=15,validate-on-match=true,check-valid-connection-sql="SELECT 1")
+run-batch
+stop-embedded-server

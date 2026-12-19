@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142d50">
+  <title>ITStock Manager — Inventaire informatique</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="top-inner">
+      <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">IT</span><span>ITStock<span class="brand-light"> Manager</span></span></a>
+      <span class="connection" id="connection"><span class="status-dot"></span><span id="connection-text">Connexion...</span></span>
+    </div>
+  </header>
+  <main class="layout">
+    <section class="intro">
+      <div><h1>Inventaire informatique</h1><p>Gérez vos équipements, leurs stocks et leurs emplacements.</p></div>
+      <button class="button primary" id="add">+ Ajouter un équipement</button>
+    </section>
+    <section class="metrics" aria-label="Indicateurs de stock">
+      <article class="metric"><span>Références</span><strong id="metric-count">—</strong><small>Équipements distincts</small></article>
+      <article class="metric"><span>Unités en stock</span><strong id="metric-total">—</strong><small>Toutes catégories</small></article>
+      <article class="metric warning"><span>Stock faible</span><strong id="metric-low">—</strong><small>Quantité positive ≤ seuil</small></article>
+      <article class="metric danger"><span>En rupture</span><strong id="metric-empty">—</strong><small>Quantité nulle</small></article>
+    </section>
+    <section class="panel" aria-labelledby="inventory-title">
+      <div class="panel-heading"><div><h2 id="inventory-title">Équipements</h2><p id="results-count">Chargement de l'inventaire...</p></div><button class="button subtle" id="refresh">Actualiser</button></div>
+      <div class="filters">
+        <label class="search">Rechercher <input id="search" type="search" placeholder="Nom, catégorie, emplacement…" autocomplete="off"></label>
+        <label>Catégorie <select id="category-filter"><option value="">Toutes</option></select></label>
+        <label>État du stock <select id="stock-filter"><option value="">Tous</option><option value="low">Stock faible</option><option value="empty">Rupture</option><option value="ok">Disponible</option></select></label>
+      </div>
+      <p class="notice" id="notice" hidden role="status"></p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Équipement</th><th>Catégorie</th><th>Emplacement</th><th>Quantité</th><th>Seuil</th><th>État</th><th>Actions</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <div class="empty" id="empty" hidden><h3 id="empty-title">Aucun équipement</h3><p id="empty-message">Ajoutez votre premier équipement.</p></div>
+    </section>
+    <footer><span>ITStock Manager · Inventaire</span><span>Pod API : <code id="pod">—</code></span></footer>
+  </main>
+  <dialog id="equipment-dialog" aria-labelledby="dialog-title">
+    <form id="equipment-form">
+      <div class="dialog-heading"><div><h2 id="dialog-title">Ajouter un équipement</h2><p>Renseignez les informations de la référence.</p></div><button type="button" class="close" id="close" aria-label="Fermer">×</button></div>
+      <div class="form-grid">
+        <label class="full">Nom de l'équipement <input name="name" required maxlength="120" placeholder="Ex. Dell Latitude 5540"></label>
+        <label>Catégorie <input name="category" required maxlength="60" list="categories" placeholder="Ex. Ordinateur"><datalist id="categories"><option value="Ordinateur"><option value="Écran"><option value="Périphérique"><option value="Réseau"><option value="Accessoire"></datalist></label>
+        <label>Emplacement <input name="location" required maxlength="120" placeholder="Ex. Stock A"></label>
+        <label>Quantité <input name="quantity" required type="number" min="0" max="1000000" step="1" value="0"></label>
+        <label>Seuil de stock faible <input name="minStock" required type="number" min="0" max="1000000" step="1" value="5"></label>
+        <label class="full">Description (facultative) <textarea name="description" rows="3" maxlength="1000" placeholder="Informations complémentaires"></textarea></label>
+      </div>
+      <p class="form-error" id="form-error" hidden role="alert"></p>
+      <div class="dialog-actions"><button type="button" id="cancel" class="button subtle">Annuler</button><button type="submit" class="button primary" id="save">Enregistrer</button></div>
+    </form>
+  </dialog>
+  <dialog id="delete-dialog" aria-labelledby="delete-title">
+    <div class="dialog-heading"><div><h2 id="delete-title">Supprimer l'équipement ?</h2><p id="delete-message"></p></div></div>
+    <p class="form-error" id="delete-error" hidden role="alert"></p>
+    <div class="dialog-actions"><button class="button subtle" id="delete-cancel">Annuler</button><button class="button destructive" id="delete-confirm">Supprimer</button></div>
+  </dialog>
+</body>
+</html>
